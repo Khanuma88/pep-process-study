@@ -51,7 +51,7 @@ From a fresh clone, in the repository root:
 git clone <URL of this repository>
 cd <repository directory>
 
-python3 -m pepstudy fetch     # clone python/peps into .work/peps (about 100 MB) and verify the pinned commit
+python3 -m pepstudy fetch     # clone python/peps into .work/peps (about 50 MB) and verify the pinned commit
 python3 -m pepstudy analyze   # print every value and table; write output/peps.csv
 python3 -m pepstudy report    # regenerate docs/report.md and README.md from their templates
 git diff --exit-code docs/report.md README.md   # no output = every number matches the committed report

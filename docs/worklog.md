@@ -153,6 +153,24 @@ git log $P --reverse --no-renames --format='%cs %h %s' -S'Status: Final' -- pep-
   pathlib, pylint, ruff-specific, unused arguments, bandit, naive datetimes).
   Ignored rules, with reasons, are in `pyproject.toml` comments.
 
-## 10. Final verification
+## 10. Final verification (fresh clone)
 
-See the commit history and the bottom of this file, updated after the fresh-clone run.
+```sh
+git clone <this repository> repo && cd repo        # clean directory, HOME pointed at an empty directory
+python3 -m pepstudy fetch                          # 5.7 s; clone of python/peps is 51 MB
+python3 -m pepstudy analyze > analyze.txt          # 267 lines
+python3 -m pepstudy report
+git diff --exit-code docs/report.md README.md      # no difference: every number is reproduced
+python3 -m pepstudy check                          # documents match and every link is in docs/links.md
+uv sync --frozen && uv run ruff format --check . && uv run ruff check .   # 14 files formatted, all checks passed
+```
+
+* Result: identical numbers in a second, independent clone of python/peps (the development run used an earlier
+  clone), so the analysis does not depend on when the studied repository is cloned.
+* Created inside the repository only: `.work/` (clone), `output/` (CSV), `__pycache__/`, `.venv/`, all ignored.
+  Files changed elsewhere during the run: only uv's own temporary lock file in `/tmp`, an ordinary tool cache.
+  Nothing in the home directory, no sudo, no global git configuration touched (the program sets
+  `GIT_CONFIG_GLOBAL=/dev/null` for its git calls).
+* Not tested: a literal container image containing only the declared toolchain. The environment used is
+  Ubuntu 24.04.5 with the versions listed in the README. Before submitting, repeat the README steps once in your
+  own clean Linux container (or WSL), as the assignment recommends.
