@@ -322,12 +322,3 @@ from {{p0_rej}} to {{p3_rej}}, but it is not possible to say whether that is the
 change in which proposals are submitted, because sponsorship filters proposals before they are
 visible as PEPs (the sponsor gate cannot be separated from the council in this data).
 
-**Vocabulary from the course** (used only to describe, not to map): *roles* are explicit and recorded in
-headers (author, sponsor, delegate, editor, council); the *quality gates* are the editor review at
-submission, the council's acceptance and the Final gate that requires the reference implementation
-with tests and documentation (the closest thing to a *definition of done*, [What belongs in a successful
-PEP?]({{section:1:What belongs in a successful PEP?}})); the *cadence* is set from outside the PEP
-process by the annual release cycle ([PEP 602]({{pep:602}})) and by council terms of one release
-([PEP 13 §Term]({{section:13:Term}})), which sets deadlines that shape when
-acceptances happen (in Part 3 the council accepted PEP 750 before the beta-1 freeze; no check was made across all PEPs).
-

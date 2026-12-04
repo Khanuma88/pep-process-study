@@ -21,13 +21,10 @@ Times are not recorded; the order is.
 
 ## 2. Choose the snapshot (pinned commit)
 
-```sh
 mkdir -p work && cd work
 git clone --quiet https://github.com/python/peps.git peps
 cd peps && git log -1 --format='%H %cI' && git rev-list --count HEAD
-# 11c90dd248b4d144a8ded297c40d14685087730f 2026-12-01T18:03:37+00:00
-# 11735
-```
+
 
 * Pinned `11c90dd248b4d144a8ded297c40d14685087730f` (latest commit of the default branch on 2026-12-04, dated 2026-12-01).
 * Hard-coded in `pepstudy/config.py`, written in the README and the report.
@@ -36,11 +33,11 @@ cd peps && git log -1 --format='%H %cI' && git rev-list --count HEAD
 
 ```sh
 P=11c90dd248b4d144a8ded297c40d14685087730f
-git ls-tree --name-only $P peps/ | sed 's/.*\.//' | sort | uniq -c    # 749 .rst, 17 png, 6 svg, ...
+git ls-tree --name-only $P peps/ | sed 's/.*\.//' | sort | uniq -c    
 for f in $(git ls-tree --name-only $P peps/ | grep 'pep-[0-9]*\.rst$'); do git show $P:$f | awk '/^$/{exit} {print}'; done > /tmp/headers.txt
 grep -c '^PEP:' /tmp/headers.txt                    # 748
 grep '^Status:' /tmp/headers.txt | sort | uniq -c | sort -rn
-```
+
 
 * 749 `.rst` files in `peps/`, 748 of them PEPs (the other is `contents.rst`). All have the full header.
 * Status values: 9 official ones plus **`April Fool!`** (PEP 401) and three entries padded with extra spaces
