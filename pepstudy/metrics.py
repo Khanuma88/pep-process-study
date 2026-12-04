@@ -40,7 +40,7 @@ class Results:
 
 @dataclass
 class Decision:
-    kind: str  
+    kind: str
     event: StatusEvent | None
 
 
@@ -521,16 +521,31 @@ def _documentation(res: Results, peps: dict[int, Pep], histories: dict[int, PepH
     rows = [["Phrase first added to PEP 1", "Date", "Commit", "Commit message"]]
     for term in PEP1_TERMS:
         out = gitio.run(
-            "log", PINNED_COMMIT, "--reverse", "--no-renames", "--format=%H|%cs|%s",
-            "-S", term, "--", *PEP1_PATHS,
-        )  
+            "log",
+            PINNED_COMMIT,
+            "--reverse",
+            "--no-renames",
+            "--format=%H|%cs|%s",
+            "-S",
+            term,
+            "--",
+            *PEP1_PATHS,
+        )
         sha, day, subject = out.splitlines()[0].split("|", 2)
         link = f"[{sha[:8]}](https://github.com/python/peps/commit/{sha})"
         rows.append([f"`{term}`", day, link, subject.replace("|", "/")])
     out = gitio.run(
-        "log", PINNED_COMMIT, "--reverse", "--no-renames", "--format=%H|%cs|%s",
-        "--fixed-strings", "--grep", "Python-Dev to Discourse", "--", *PEP1_PATHS,
-    )  
+        "log",
+        PINNED_COMMIT,
+        "--reverse",
+        "--no-renames",
+        "--format=%H|%cs|%s",
+        "--fixed-strings",
+        "--grep",
+        "Python-Dev to Discourse",
+        "--",
+        *PEP1_PATHS,
+    )
     sha, day, subject = out.splitlines()[0].split("|", 2)
     link = f"[{sha[:8]}](https://github.com/python/peps/commit/{sha})"
     rows.append(["(commit message) `Python-Dev to Discourse`", day, link, subject])

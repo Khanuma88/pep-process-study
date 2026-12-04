@@ -43,6 +43,7 @@ ignore = [
     "S603",  # subprocess is used on purpose; arguments are fixed lists, never a shell string
     "S607",  # git is looked up on PATH; its version is declared in the README
     "PLR2004",  # magic numbers: thresholds are named constants where they matter
+    "D100", "D101", "D102", "D103",  # docstrings are not required for this small internal script
 ]
 
 [tool.ruff.lint.pydocstyle]

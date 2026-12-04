@@ -15,9 +15,9 @@ GENERATED_DOCS = (
 )
 
 
-GITHUB_MOVE = date(2017, 2, 10)  
-BDFL_STEPS_DOWN = date(2018, 7, 1)  
-COUNCIL_ELECTED = date(2019, 2, 5)  
+GITHUB_MOVE = date(2017, 2, 10)
+BDFL_STEPS_DOWN = date(2018, 7, 1)
+COUNCIL_ELECTED = date(2019, 2, 5)
 PERIODS: list[tuple[str, date]] = [
     ("P0 BDFL, Mercurial", date.min),
     ("P1 BDFL, GitHub", GITHUB_MOVE),

@@ -17,7 +17,7 @@ class StatusEvent:
     when: date
     status: str
     commit: str
-    initial: bool  
+    initial: bool
 
 
 @dataclass
