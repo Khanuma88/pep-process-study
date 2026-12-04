@@ -1,0 +1,56 @@
+[project]
+name = "pepstudy"
+version = "0.1.0"
+description = "Reproducible analysis of the Python Enhancement Proposal (PEP) process at a pinned commit."
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+license = { text = "MIT" }
+dependencies = []
+
+[dependency-groups]
+dev = ["ruff==0.16.9"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+src = ["."]
+
+[tool.ruff.lint]
+select = [
+    "E", "W",   # pycodestyle
+    "F",        # pyflakes
+    "I",        # isort
+    "N",        # pep8-naming
+    "D",        # pydocstyle
+    "UP",       # pyupgrade
+    "B",        # bugbear
+    "A",        # shadowing builtins
+    "C4",       # comprehensions
+    "SIM",      # simplifications
+    "PTH",      # use pathlib
+    "PL",       # pylint
+    "RUF",      # ruff-specific
+    "ARG",      # unused arguments
+    "S",        # security (bandit)
+    "DTZ",      # naive datetimes
+]
+ignore = [
+    "D203",  # conflicts with D211 (no blank line before class docstring)
+    "D213",  # conflicts with D212 (summary on the first docstring line)
+    "S603",  # subprocess is used on purpose; arguments are fixed lists, never a shell string
+    "S607",  # git is looked up on PATH; its version is declared in the README
+    "PLR2004",  # magic numbers: thresholds are named constants where they matter
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"pepstudy/__main__.py" = ["D103"]  # CLI entry points are documented by the command help text
+
+[tool.ruff.format]
+quote-style = "double"
+line-ending = "lf"
