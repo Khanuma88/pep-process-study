@@ -1,6 +1,3 @@
-<!-- GENERATED FILE: docs/report.md is produced from docs/report.template.md by
-     `uv run python -m pepstudy report`. Edit the template, not this file. -->
-
 # Who Decides? How Python changes: a study of the PEP process
 
 **Snapshot.** Everything below is computed from commit
@@ -15,7 +12,7 @@ Links to the studied repository are permalinks to that commit. Every link appear
 the link jumps to the line where that section starts. Roles are described by their public role
 (author, sponsor, delegate, council); this report does not collect anything else about people.
 
----
+
 
 ## 0. Definitions used throughout
 
@@ -41,7 +38,7 @@ the link jumps to the line where that section starts. Roles are described by the
   document](https://github.com/python/peps/blob/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0013.rst?plain=1#L317); voting in the first council election ended
   2019-02-04, see [PEP 8100](https://github.com/python/peps/blob/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-8100.rst)), and P3 from 2019-02-05 (Steering Council).
 
----
+
 
 ## Part 1. Stakeholder map
 
@@ -51,14 +48,12 @@ core team works. Section names refer to PEP 1 unless another document is named.
 ### 1.1 Who plays which role
 
 | Role | What the documentation says they do | Source |
-| --- | --- | --- |
+
 | **Author / champion** | Writes the PEP, "shepherds the discussions in the appropriate forums, and attempts to build community consensus". Responsible for collecting feedback before review. | [Start with an idea](https://github.com/python/peps/blob/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0001.rst?plain=1#L120), [Discussing a PEP](https://github.com/python/peps/blob/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0001.rst?plain=1#L270) |
 | **Sponsor** | A core team member, a member of the GitHub "PEP editors" team, a Typing Council or Packaging Council member, or someone appointed by the Steering or Packaging Councils. Mentors the author through the logistics. Not needed when a co-author already qualifies. Recorded in the `Sponsor:` header. | [Finding a sponsor](https://github.com/python/peps/blob/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0001.rst?plain=1#L160), [PEP Header Preamble](https://github.com/python/peps/blob/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0001.rst?plain=1#L620) |
 | **PEP editors** | Administrative and editorial: review the pull request "for structure, formatting, and other errors", assign numbers, change statuses. They do *not* decide whether a PEP is accepted. Editorship is by invitation of the current editors. | [PEP Editors](https://github.com/python/peps/blob/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0001.rst?plain=1#L106), [Submitting a PEP](https://github.com/python/peps/blob/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0001.rst?plain=1#L183) |
 | **Steering Council** | "The final authority for PEP approval". Five elected people; may accept or reject PEPs, and may delegate. | [PEP Review & Resolution](https://github.com/python/peps/blob/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0001.rst?plain=1#L331), [PEP 13 §The steering council](https://github.com/python/peps/blob/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0013.rst?plain=1#L40) |
 | **PEP-Delegate** | A core developer who volunteers or is approached, approved by the council; then has "the authority to approve or reject that PEP". Called BDFL-Delegate before the rename. | [PEP Review & Resolution](https://github.com/python/peps/blob/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0001.rst?plain=1#L331), [Python's BDFL](https://github.com/python/peps/blob/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0001.rst?plain=1#L95) |
-| **Typing Council** | For typing PEPs it "provides a recommendation to the Steering Council" ([PEP 729](https://github.com/python/peps/blob/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0729.rst)). | [PEP Review & Resolution](https://github.com/python/peps/blob/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0001.rst?plain=1#L331) |
-| **Packaging Council** | Created by [PEP 772](https://github.com/python/peps/blob/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0772.rst) with authority over packaging standards; its members may sponsor PEPs. | [Finding a sponsor](https://github.com/python/peps/blob/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0001.rst?plain=1#L160) |
 | **Core team (core developers)** | Trusted volunteers with commit access who "make the decisions that shape the future of the project". They elect the council and vote on new members. Membership needs a two-thirds vote that the council can veto. | [PEP 13 §The core team](https://github.com/python/peps/blob/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0013.rst?plain=1#L209), [Developer's Guide: core team](https://devguide.python.org/core-team/), [how to join](https://devguide.python.org/core-team/join-team/) |
 | **Everyone else** | Python users, maintainers of libraries and tools, and developers of other Python implementations. No formal role, but the "typical primary audience" includes "developers of other implementations" and "other parts of the Python community". | [PEP Audience](https://github.com/python/peps/blob/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0001.rst?plain=1#L33) |
 
@@ -90,8 +85,7 @@ core team works. Section names refer to PEP 1 unless another document is named.
    Final ([PEP Review & Resolution](https://github.com/python/peps/blob/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0001.rst?plain=1#L331)); the implementation
    "must include test code and documentation" ([What belongs in a successful
    PEP?](https://github.com/python/peps/blob/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0001.rst?plain=1#L498)). The documents do not name an implementer
-   role: in practice authors, contributors and core developers (who hold commit access) do this; the
-   Developer's Guide lists "Pull request merging" among core-team responsibilities.
+   role: in practice authors, contributors and core developers (who hold commit access) do this.
 6. **Who is affected without a formal role?** Users and maintainers whose code runs on Python, and
    other implementations. PEP 1 makes authors answer for them in the Backwards Compatibility section
    ([What belongs in a successful PEP?](https://github.com/python/peps/blob/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0001.rst?plain=1#L498)).
@@ -106,19 +100,15 @@ The flow is drawn in PEP 1 (`pep-0001/process_flow.svg`); the text defines each 
 | --- | --- | --- |
 | **Draft** | Status of a PEP when submitted by pull request. | [Submitting a PEP](https://github.com/python/peps/blob/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0001.rst?plain=1#L183) |
 | **Accepted** | Approved by the Steering Council or its delegate; the reference implementation must now be completed. May still become Rejected or Withdrawn if implementation exposes fundamental flaws *and* nothing has been released. | [PEP Review & Resolution](https://github.com/python/peps/blob/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0001.rst?plain=1#L331) |
-| **Provisional** | "Provisionally Accepted": accepted for the reference implementation but needing user feedback; may still be Rejected or Withdrawn even after a release. | [PEP Review & Resolution](https://github.com/python/peps/blob/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0001.rst?plain=1#L331) |
 | **Final** | Accepted and the reference implementation is merged. | [PEP Review & Resolution](https://github.com/python/peps/blob/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0001.rst?plain=1#L331) |
 | **Rejected** | The decision-makers said no; a record is kept. | [PEP Review & Resolution](https://github.com/python/peps/blob/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0001.rst?plain=1#L331) |
 | **Withdrawn** | The author decided it is a bad idea or accepted a better competing proposal. | [PEP Review & Resolution](https://github.com/python/peps/blob/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0001.rst?plain=1#L331) |
 | **Deferred** | No progress is being made; set by the author or an editor, or when no delegate can be found. An editor can move it back to Draft. | [PEP Review & Resolution](https://github.com/python/peps/blob/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0001.rst?plain=1#L331) |
-| **Superseded** | Made obsolete by a later PEP (the `Superseded-By:` header). | [PEP Review & Resolution](https://github.com/python/peps/blob/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0001.rst?plain=1#L331), [PEP Header Preamble](https://github.com/python/peps/blob/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0001.rst?plain=1#L620) |
 | **Active** | For Informational and Process PEPs "never meant to be completed" (PEP 1 itself). | [PEP Review & Resolution](https://github.com/python/peps/blob/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0001.rst?plain=1#L331) |
 
-Two more rules: when a PEP-Delegate steps down or is removed, any earlier decision is overruled and
-the PEP reverts to Draft; and once a PEP is Accepted, Rejected or Withdrawn the `Resolution:`
-header must link the decision post ([PEP Review & Resolution](https://github.com/python/peps/blob/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0001.rst?plain=1#L331)).
-After resolution PEPs are "historical documents"; changes to Accepted PEPs need council approval
-([PEP Maintenance](https://github.com/python/peps/blob/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0001.rst?plain=1#L474)).
+Once a PEP is Accepted, Rejected or Withdrawn, the `Resolution:` header must link the decision post
+([PEP Review & Resolution](https://github.com/python/peps/blob/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0001.rst?plain=1#L331)). Changes to Accepted PEPs need council
+approval ([PEP Maintenance](https://github.com/python/peps/blob/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0001.rst?plain=1#L474)).
 
 ### 1.4 How the documentation itself changed (from PEP 1's Git history)
 
@@ -136,7 +126,7 @@ path of PEP 1.
 | `Packaging Council` | 2026-10-26 | [445a9e61](https://github.com/python/peps/commit/445a9e61db6b50620ffc1bbe68f6fe31d267ddf2) | PEP 1: List the PPC as authorized PEP sponsors along with anyone they appoint (#5196) |
 | (commit message) `Python-Dev to Discourse` | 2022-09-20 | [b18ca66c](https://github.com/python/peps/commit/b18ca66cb5bcbad28b938752fc650839a1cce63d) | PEP 1: Update main PEP discussion venue from Python-Dev to Discourse (GH-2775) |
 
----
+
 
 ## Part 2. The process in data
 
@@ -194,14 +184,8 @@ Accepted PEPs reach their decision at a median of 166 days (n=390),
 rejected ones at 327 (n=127) and withdrawn ones at
 763 (n=73): a "yes" comes fastest, a "no" takes about twice as long, and
 withdrawals take longest. Standards Track medians (118, 360 and
-638 days) show the same order. Starting the clock at the first commit instead of
-`Created` gives similar results:
-
-| Decision | n | Median days (from first commit) | Middle 50% (days) |
-| --- | --- | --- | --- |
-| Accepted | 390 | 138 | 44-435 |
-| Rejected | 127 | 322 | 52-1263 |
-| Withdrawn | 73 | 666 | 169-1870 |
+638 days) show the same order. Starting the clock at the PEP's first commit instead of
+`Created` gives the same order (yes, then no, then withdrawn).
 
 ### 2.3 Participation
 
@@ -210,39 +194,7 @@ Names in the `Author:` header were turned into person keys (cleaning below).
 not dominated by a few people: the most prolific author has 4.5% of all credits, the top 10
 authors 26.7%, and the top decile (36 authors) 48.5%
 (Gini coefficient 0.56); 54.5% of authors wrote exactly one PEP and
-30.9% of PEPs have several authors. New authors keep arriving every year:
-
-| Year | PEPs created | Authors active | New authors | Authors so far |
-| --- | --- | --- | --- | --- |
-| 1996 | 1 | 2 | 2 | 2 |
-| 1999 | 1 | 1 | 0 | 2 |
-| 2000 | 40 | 23 | 22 | 24 |
-| 2001 | 50 | 37 | 22 | 46 |
-| 2002 | 30 | 26 | 16 | 62 |
-| 2003 | 27 | 36 | 23 | 85 |
-| 2004 | 11 | 11 | 2 | 87 |
-| 2005 | 16 | 12 | 3 | 90 |
-| 2006 | 23 | 19 | 10 | 100 |
-| 2007 | 32 | 23 | 11 | 111 |
-| 2008 | 10 | 15 | 9 | 120 |
-| 2009 | 25 | 22 | 7 | 127 |
-| 2010 | 7 | 10 | 2 | 129 |
-| 2011 | 16 | 16 | 8 | 137 |
-| 2012 | 28 | 26 | 15 | 152 |
-| 2013 | 27 | 32 | 15 | 167 |
-| 2014 | 24 | 23 | 9 | 176 |
-| 2015 | 29 | 31 | 14 | 190 |
-| 2016 | 30 | 28 | 13 | 203 |
-| 2017 | 26 | 24 | 7 | 210 |
-| 2018 | 26 | 32 | 12 | 222 |
-| 2019 | 32 | 40 | 21 | 243 |
-| 2020 | 36 | 43 | 17 | 260 |
-| 2021 | 30 | 40 | 17 | 277 |
-| 2022 | 25 | 33 | 12 | 289 |
-| 2023 | 35 | 57 | 27 | 316 |
-| 2024 | 34 | 41 | 18 | 334 |
-| 2025 | 45 | 61 | 25 | 359 |
-| 2026 | 32 | 41 | 10 | 369 |
+30.9% of PEPs have several authors. New authors keep arriving; the council-era figures are in 2.4.
 
 ### 2.4 Change over time
 
@@ -271,7 +223,7 @@ how they are run:
 Under the council, 40.7% of new PEPs carry a `Sponsor:` header (against 0.2% before
 the concept was introduced, see 1.4), 73.1% point to a Discourse thread (against
 0.9% before) and only 16.8% have no `Discussions-To:` header (against 84.8%). The council-era cohort has 268 PEPs by 198 authors, of whom 146 had never
-written a PEP before. Who decides, and where the decision is announced:
+written a PEP before. Who decides:
 
 | Period (by decision date) | Accepted or rejected | With a named delegate | Without delegate |
 | --- | --- | --- | --- |
@@ -280,25 +232,9 @@ written a PEP before. Who decides, and where the decision is announced:
 | P2 transition | 9 | 0.0% | 100.0% |
 | P3 Steering Council | 204 | 28.4% | 71.6% |
 
-| Period (by decision date) | PEPs with Resolution link | mailing list | Discourse | other |
-| --- | --- | --- | --- | --- |
-| P0 BDFL, Mercurial | 70 | 70 | 0 | 0 |
-| P1 BDFL, GitHub | 18 | 18 | 0 | 0 |
-| P2 transition | 1 | 1 | 0 | 0 |
-| P3 Steering Council | 157 | 35 | 122 | 0 |
-
-121 PEPs name a delegate (82 use the older `BDFL-Delegate:` header,
-39 the `PEP-Delegate:` header after the 2020 rename); they involve 31
-different delegates, and the most frequent one accounts for 18.0% of delegated PEPs, the top three for
-45.1%. Finally, the delay between acceptance and Final for Standards Track PEPs (an
-implementation measure):
-
-| Period of acceptance | n | Median days | Middle 50% (days) | Mean days |
-| --- | --- | --- | --- | --- |
-| P0 BDFL, Mercurial | 120 | 82 | 16-397 | 411 |
-| P1 BDFL, GitHub | 13 | 47 | 14-503 | 468 |
-| P2 transition | 1 | n/a | n/a | n/a |
-| P3 Steering Council | 112 | 304 | 89-900 | 518 |
+121 PEPs name a delegate (82 with the older `BDFL-Delegate:` header,
+39 with `PEP-Delegate:`); they involve 31 different delegates, and the top three
+account for 45.1% of delegated PEPs (the most frequent one 18.0%).
 
 ### 2.5 Cleaning decisions
 
@@ -326,17 +262,13 @@ Further decisions that are not per-record edits:
 * **Renames.** PEP files were renamed (`pep-NNNN.txt` → `.rst` → `peps/pep-NNNN.rst`). The history walk
   does not follow renames; a rename appears as delete + add repeating the same status, and only
   changes of the last known status count.
-* **Header region only.** A `Status:` line counts only within the first 40 lines of a file, so text in
-  the body cannot be mistaken for a header.
-* **History numbers not in the tree.** The history mentions 753 PEP numbers; 5
-  have no file at the pinned commit (removed or renumbered) and are ignored.
 * **Born decided.** PEPs that entered the repository already Accepted/Final/Rejected cannot be
   timed; they are excluded from the time tables only (listed above, rule "entered the repository already
   decided").
 
 ### 2.6 Hand spot-check
 
-The table is generated; I then checked each row by hand against the repository (commands and output
+The table is generated; each row was then checked by hand against the repository (commands and output
 are recorded in [worklog.md](worklog.md), "Spot checks"). It shows a living document (PEP 8, PEP 20), a
 reversal (PEP 308: Rejected in 2003, Accepted and Final later), the BDFL-era acceptance of PEP 572, and
 the traced PEP 750.
@@ -349,12 +281,12 @@ the traced PEP 750.
 | 572 | Final | 2018-02-28 | 2018-02-27 | 2018-02-27: Draft; 2018-07-12: Accepted; 2022-11-06: Final | accepted on 2018-07-12 |
 | 750 | Final | 2024-07-08 | 2024-08-09 | 2024-08-09: Draft; 2025-04-10: Accepted; 2025-08-17: Final | accepted on 2025-04-10 |
 
-All dates are UTC (taken from the commit timestamp). `git log --format=%cs`, which I used for the manual
+All dates are UTC (taken from the commit timestamp). `git log --format=%cs`, used for the manual
 check, prints the committer's *local* date, so two rows differ by one day without being wrong: the PEP 572
 acceptance commit is dated 2018-07-11 17:54 in UTC-7, i.e. 2018-07-12 UTC, and its first commit
 2018-02-28 09:18 in UTC+11, i.e. 2018-02-27 UTC.
 
-### 2.7 Which numbers I trust least, and why
+### 2.7 Which numbers are least reliable, and why
 
 1. **Time to decision, especially for withdrawn PEPs.** The clock starts at `Created`, i.e. when a
    number was assigned, after the idea was already discussed publicly: PEP 750 was discussed on Discourse in July 2022
@@ -369,15 +301,8 @@ acceptance commit is dated 2018-07-11 17:54 in UTC-7, i.e. 2018-07-12 UTC, and i
    itself (the delegate header is optional and older PEPs predate it), and the `Sponsor:` header is
    omitted when a core developer is a co-author. The figures in 2.4 are lower bounds for delegation and
    sponsorship.
-3. **Distinct authors.** People are identified by name strings. I folded accents and two known spelling
-   variants, but cannot detect a person who changed their name or two people with the same name, so the
-   author counts are approximate.
-4. **Small periods.** P1 and especially P2 hold few decisions (see the "Decided" column); percentages there
-   move a lot when one PEP changes. I do not run significance tests; the period comparison is descriptive.
-5. **`Discussions-To:` was not required in early years.** "No Discussions-To" in P0 means the header is
-   absent, not that nothing was discussed (older PEPs list mailing-list threads in `Post-History:`).
 
----
+
 
 ## Part 3. Tracing one change: PEP 750, Template Strings (t-strings)
 
@@ -390,14 +315,11 @@ come from this repository's analysis of the Git history; the rest comes from the
 | 0 | **First public proposal (before any PEP).** The idea appears on Discourse's Ideas category; a core developer says work is under way "towards a PEP that will introduce 'tag strings'" and points to a public repository for the early work | 2022-07-26 | community member (idea), core developer (later co-author) | [Discourse: "Add tagged template literals"](https://discuss.python.org/t/add-tagged-template-literals/17685); [early-work repository issue](https://github.com/jimbaker/tagstr/issues/3) |
 | 1 | **Draft PEP merged as "Tag Strings For Writing Domain-Specific Languages".** Number assigned (`Created`) 2024-07-08; the pull request is merged 2024-08-09 *(code)*. The first version has a `Sponsor:` header | 2024-08-09 | authors, sponsor, reviewers (a later post thanks a reviewer for help "as part of the initial PEP editing process") | [review thanks (thread page 5)](https://discuss.python.org/t/pep-750-tag-strings-for-writing-domain-specific-languages/60408?page=5), [PR #3858](https://github.com/python/peps/pull/3858), [commit `b1d591f26f5f0458155665b5da6bb91f03c004c3`](https://github.com/python/peps/commit/b1d591f26f5f0458155665b5da6bb91f03c004c3), [first version of the file](https://github.com/python/peps/blob/b1d591f26f5f0458155665b5da6bb91f03c004c3/peps/pep-0750.rst) |
 | 2 | **Public discussion, first thread.** Opened the same day, long and critical; the authors then rewrite the PEP as "Template Strings" | 2024-08-09 to 2024-10-17 | authors, many community members | [thread (post 1)](https://discuss.python.org/t/60408/1), [revision announcement (post 201)](https://discuss.python.org/t/60408/201) |
-| 3 | **Second thread for the rewritten PEP**, as PEP 1 prescribes for major rewrites; an author says they will start "getting on the steering council's radar" | 2024-11-18 (opened) | authors, community | [thread](https://discuss.python.org/t/71594), [post 108](https://discuss.python.org/t/71594/108) |
-| 4 | **Review by the Steering Council.** Request for review (council issue); the council announces it "intend[s] to accept" pending changes (2025-03-14), publishes the list of changes, and says implementation may proceed in parallel but cannot land before approval | 2025-03 to 2025-04-09 | Steering Council (decision-makers), authors | [council issue #275](https://github.com/python/steering-council/issues/275), [post 118](https://discuss.python.org/t/71594/118), [list of changes](https://github.com/python/steering-council/issues/275#issuecomment-2781683333), [PEP updated: PR #4351](https://github.com/python/peps/pull/4351) |
-| 5 | **Decision: accepted.** "we are formally approving the PEP" (2025-04-10 17:24 UTC); the `Resolution:` header links it; the status change is merged the same day, 2025-04-10 *(code)*, 276 days after `Created` | 2025-04-10 | Steering Council; the status change is recorded in the repository | [decision post](https://discuss.python.org/t/71594/130), [status commit `53979d0427818d3335666f70a602c2528f17683a`](https://github.com/python/peps/commit/53979d0427818d3335666f70a602c2528f17683a) |
-| 6 | **Implementation.** The reference implementation (issue gh-132661) is merged 20 days after acceptance, before the beta-1 freeze | 2025-04-30 | implementer = the PEP's former sponsor (by then a co-author), who is the commit's author; many co-authors credited | [CPython commit `60202609a2c2d0971aadfa4729ba30b50e89c6ea` (PR #132662)](https://github.com/python/cpython/commit/60202609a2c2d0971aadfa4729ba30b50e89c6ea) |
-| 7 | **First release containing it.** First tag that contains the commit is 3.14.0b1 (tag commit dated 2025-05-06; [PEP 745](https://github.com/python/peps/blob/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0745.rst) schedules beta 1 for 2025-05-07), whose release notes list "Implement PEP 750 (Template Strings)" | 2025-05-06 | release manager (named in [PEP 745 §Release manager and crew](https://github.com/python/peps/blob/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0745.rst?plain=1#L17)); the tag commit's author is that release manager | [tag commit `b092705907c758d4f9742028652c9802f9f03dd3`](https://github.com/python/cpython/commit/b092705907c758d4f9742028652c9802f9f03dd3), [release notes entry](https://github.com/python/cpython/blob/ebf955df7a89ed0c7968f79faec1de49f61ed7cb/Misc/NEWS.d/3.14.0b1.rst?plain=1#L1452) |
-| 8 | **Post-acceptance change, with council approval.** A community member objects (and opens a council issue) that `str + Template` concatenation is unsafe; an author reports on 2025-06-21 that the council approved disallowing `Template`/`str` concatenation; the PEP is amended, then CPython is changed | 2025-05-01 to 2025-07-21 | community member (objection), council (approval, as reported by an author in the thread), authors (PEP and code) | [objection thread](https://discuss.python.org/t/pep-750-disallow-str-template/90281), [report of the council's approval (post 28)](https://discuss.python.org/t/92601/28), [PEP commit `18f4d04abe4ec590639711499782a6472edf2441`](https://github.com/python/peps/commit/18f4d04abe4ec590639711499782a6472edf2441), [CPython commit `c5e77af131aa0c8832a9ee50c4410731254e4209`](https://github.com/python/cpython/commit/c5e77af131aa0c8832a9ee50c4410731254e4209) |
-| 9 | **Final.** PEP marked Final 2025-08-17 *(code)* | 2025-08-17 | authors (the commit's author is a co-author) | [commit `f90384ddee48a7532adeda6e82fb9b291a32dac3`](https://github.com/python/peps/commit/f90384ddee48a7532adeda6e82fb9b291a32dac3) |
-| 10 | **First stable release.** Python 3.14.0 (2025-10-07); documented in What's New | 2025-10-07 | release manager (as above) | [3.14.0 tag commit `ebf955df7a89ed0c7968f79faec1de49f61ed7cb`](https://github.com/python/cpython/commit/ebf955df7a89ed0c7968f79faec1de49f61ed7cb), [What's New, "Template string literals"](https://github.com/python/cpython/blob/ebf955df7a89ed0c7968f79faec1de49f61ed7cb/Doc/whatsnew/3.14.rst?plain=1#L300) |
+| 3 | **Review by the Steering Council.** Request for review (council issue); the council announces it "intend[s] to accept" pending changes (2025-03-14), publishes the list of changes, and says implementation may proceed in parallel but cannot land before approval | 2025-03 to 2025-04-09 | Steering Council (decision-makers), authors | [council issue #275](https://github.com/python/steering-council/issues/275), [post 118](https://discuss.python.org/t/71594/118), [list of changes](https://github.com/python/steering-council/issues/275#issuecomment-2781683333), [PEP updated: PR #4351](https://github.com/python/peps/pull/4351) |
+| 4 | **Decision: accepted.** "we are formally approving the PEP" (2025-04-10 17:24 UTC); the `Resolution:` header links it; the status change is merged the same day, 2025-04-10 *(code)*, 276 days after `Created` | 2025-04-10 | Steering Council; the status change is recorded in the repository | [decision post](https://discuss.python.org/t/71594/130), [status commit `53979d0427818d3335666f70a602c2528f17683a`](https://github.com/python/peps/commit/53979d0427818d3335666f70a602c2528f17683a) |
+| 5 | **Implementation.** The reference implementation (issue gh-132661) is merged 20 days after acceptance, before the beta-1 freeze | 2025-04-30 | implementer = the PEP's former sponsor (by then a co-author), who is the commit's author; many co-authors credited | [CPython commit `60202609a2c2d0971aadfa4729ba30b50e89c6ea` (PR #132662)](https://github.com/python/cpython/commit/60202609a2c2d0971aadfa4729ba30b50e89c6ea) |
+| 6 | **First release containing it.** First tag that contains the commit is 3.14.0b1 (tag commit dated 2025-05-06; [PEP 745](https://github.com/python/peps/blob/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0745.rst) schedules beta 1 for 2025-05-07), whose release notes list "Implement PEP 750 (Template Strings)" | 2025-05-06 | release manager (named in [PEP 745 §Release manager and crew](https://github.com/python/peps/blob/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0745.rst?plain=1#L17)); the tag commit's author is that release manager | [tag commit `b092705907c758d4f9742028652c9802f9f03dd3`](https://github.com/python/cpython/commit/b092705907c758d4f9742028652c9802f9f03dd3), [release notes entry](https://github.com/python/cpython/blob/ebf955df7a89ed0c7968f79faec1de49f61ed7cb/Misc/NEWS.d/3.14.0b1.rst?plain=1#L1452) |
+| 7 | **Final.** PEP marked Final 2025-08-17 *(code)* | 2025-08-17 | authors (the commit's author is a co-author) | [commit `f90384ddee48a7532adeda6e82fb9b291a32dac3`](https://github.com/python/peps/commit/f90384ddee48a7532adeda6e82fb9b291a32dac3) |
 
 (The council's acceptance came before the beta-1 feature freeze, which is why the change could ship
 in 3.14: see [LWN, "Template strings accepted for Python 3.14"](https://lwn.net/Articles/1018297/), which
@@ -408,8 +330,7 @@ gives May 6 as the cutoff for new features.)
 in the PEPs category with a new thread after a major rewrite ([Discussing a PEP](https://github.com/python/peps/blob/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0001.rst?plain=1#L270));
 no delegate, so the Steering Council decided ([PEP Review & Resolution](https://github.com/python/peps/blob/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0001.rst?plain=1#L331));
 a `Resolution:` header pointing to the decision post; the implementation merged only after acceptance and the
-status moved to Final once it was in ([PEP Review & Resolution](https://github.com/python/peps/blob/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0001.rst?plain=1#L331)); a
-post-acceptance change that needed council approval ([PEP Maintenance](https://github.com/python/peps/blob/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0001.rst?plain=1#L474)).
+status moved to Final once it was in ([PEP Review & Resolution](https://github.com/python/peps/blob/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0001.rst?plain=1#L331)).
 
 **How it departs.** (a) PEP 1 does not describe the council's "intend to accept, pending changes"
 step with a public change list; here it was the real decision point. (b) The idea existed in public
@@ -419,7 +340,7 @@ sponsorship (Part 2.7). (d) 276 days from `Created` to acceptance is longer than
 the typical accepted PEP (median 166 days for all types, 118 for Standards
 Track): a large, contested language change took the slow path.
 
----
+
 
 ## Part 4. Interpretation
 
@@ -436,14 +357,13 @@ to *propose* is widely shared; the power to *decide* sits with a small, elected 
 
 **How open is it compared with the documentation?** The documents promise a public thread
 open to "all interested parties" and a public decision record. The data support that for the council
-era: 73.1% of new PEPs link a Discourse thread and the `Resolution:` headers of council-era
-decisions mostly point to Discourse (table in 2.4). Openness is also visible in
+era: 73.1% of new PEPs link a Discourse thread. Openness is also visible in
 participation: the council-era cohort has 146 first-time authors among 198. But the
 documents also describe a gate that the headline does not stress: a sponsor from the core team,
 editors who read every draft, and a council that alone accepts. 40.7% of council-era PEPs record a
 sponsor (a lower bound, 2.7). Part 3 shows both sides: anyone could comment in two long public threads, while the
 decision itself was announced by the council in the thread (PEP 13 says council deliberations are
-public "whenever possible"; I did not examine how the council reached it).
+public "whenever possible"; how the council reached it was not examined).
 
 **Where are the bottlenecks?** (1) *Time of the few who can decide or merge.* The Developer's Guide itself says
 "the current core development process is bottlenecked on core team time" ([Motivations and
@@ -451,10 +371,7 @@ affiliations](https://devguide.python.org/core-team/motivations/)). The data are
 time to decision under the council (229 days) is about the same as before it (238 days),
 even though delegation became more common. (2) *Open proposals that linger.* 90 PEPs are Draft or
 Deferred at the snapshot and 54 of them were created more than two years before it;
-withdrawals take a median 763 days. (3) *Acceptance to Final.* The median wait from
-Accepted to Final grew from the BDFL periods to the council period (table `impl_lag` in 2.4), which fits
-the rule that Final needs a merged, released-quality implementation, and the [annual release cycle](https://github.com/python/peps/blob/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0602.rst),
-though the data cannot prove that cause.
+withdrawals take a median 763 days.
 
 **Why did the process change when it did, and did the data change as intended?** The first date is
 July 2018: the BDFL stepped down, which removed the single source of authority, so the community had to write
@@ -467,7 +384,7 @@ wording in February 2019, the sponsor concept in March 2019, the rename to PEP-D
 intended: delegation rose from 11.6% to 28.4% of decisions, sponsors appeared, discussion and
 resolution moved to Discourse. They did not move on speed or openness of *decision-making*: time to
 decision stayed about the same and most decisions still lack a named delegate. The rejected share went
-from 23.2% to 16.1%, but I cannot say whether that is the effect of the new process or a
+from 23.2% to 16.1%, but it is not possible to say whether that is the effect of the new process or a
 change in which proposals are submitted, because sponsorship filters proposals before they are
 visible as PEPs (the sponsor gate cannot be separated from the council in this data).
 
@@ -478,9 +395,5 @@ with tests and documentation (the closest thing to a *definition of done*, [What
 PEP?](https://github.com/python/peps/blob/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0001.rst?plain=1#L498)); the *cadence* is set from outside the PEP
 process by the annual release cycle ([PEP 602](https://github.com/python/peps/blob/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0602.rst)) and by council terms of one release
 ([PEP 13 §Term](https://github.com/python/peps/blob/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0013.rst?plain=1#L127)), which sets deadlines that shape when
-acceptances happen (in Part 3 the council accepted PEP 750 before the beta-1 freeze); I did not measure whether
-acceptances cluster before freezes across all PEPs.
+acceptances happen (in Part 3 the council accepted PEP 750 before the beta-1 freeze; no check was made across all PEPs).
 
----
-
-*End of report. Generated from the pinned snapshot; see [README](../README.md) for how to reproduce it.*
