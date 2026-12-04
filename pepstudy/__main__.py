@@ -1,5 +1,3 @@
-"""Command line: `python -m pepstudy fetch | analyze | report | check`."""
-
 import argparse
 import sys
 
@@ -8,7 +6,6 @@ from pepstudy.config import LINKS_PATH
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Run one sub-command and return the process exit code."""
     parser = argparse.ArgumentParser(prog="pepstudy", description=__doc__)
     parser.add_argument(
         "command",

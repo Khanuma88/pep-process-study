@@ -1,5 +1,3 @@
-"""Parsing and cleaning of the RFC 2822-style header at the top of every PEP file."""
-
 import re
 import unicodedata
 from collections import defaultdict
@@ -16,16 +14,12 @@ _SUFFIXES = frozenset({"jr.", "sr.", "jr", "sr", "ii", "iii"})
 
 @dataclass
 class Cleaning:
-    """Counts of every cleaning decision, with the PEP numbers it affected."""
-
     rules: dict[str, list[int]] = field(default_factory=lambda: defaultdict(list))
 
     def note(self, rule: str, number: int) -> None:
-        """Record that `rule` changed or excluded PEP `number`."""
         self.rules[rule].append(number)
 
     def summary(self, listed_up_to: int = 20) -> list[list[str]]:
-        """Table rows (rule, count, PEP numbers); numbers are listed when there are few of them."""
         rows = [["Cleaning decision", "PEPs affected", "PEP numbers"]]
         for rule, nums in sorted(self.rules.items()):
             unique = sorted(set(nums))
@@ -36,8 +30,6 @@ class Cleaning:
 
 @dataclass
 class Pep:
-    """One proposal as described by its header at the pinned commit."""
-
     number: int
     title: str
     status: str
@@ -54,7 +46,6 @@ class Pep:
 
 
 def parse_header(text: str) -> dict[str, str]:
-    """Return the header fields; the header ends at the first blank line."""
     fields: dict[str, str] = {}
     last: str | None = None
     for line in text.splitlines():
@@ -78,7 +69,6 @@ def _parse_date(value: str) -> date | None:
 
 
 def person_key(name: str) -> str:
-    """Normalise a person's name so that spelling variants compare equal."""
     folded = unicodedata.normalize("NFKD", name)
     folded = "".join(c for c in folded if not unicodedata.combining(c))
     key = re.sub(r"\s+", " ", folded.replace(".", "").casefold()).strip()
@@ -86,7 +76,6 @@ def person_key(name: str) -> str:
 
 
 def split_people(value: str, number: int, cleaning: Cleaning) -> list[str]:
-    """Split an Author/Delegate field into normalised person keys, dropping groups."""
     if _EMAIL.search(value):
         cleaning.note("author field: e-mail addresses removed", number)
     parts = [p.strip() for p in _EMAIL.sub("", value).split(",")]
@@ -95,7 +84,6 @@ def split_people(value: str, number: int, cleaning: Cleaning) -> list[str]:
         if not part:
             continue
         if part.casefold() in _SUFFIXES and names:
-            # "Name, Jr." was split on the comma: glue the suffix back on.
             names[-1] += f" {part}"
             cleaning.note("author field: name suffix re-attached", number)
             continue
@@ -113,7 +101,6 @@ def split_people(value: str, number: int, cleaning: Cleaning) -> list[str]:
 
 
 def build_pep(number: int, path: str, text: str, cleaning: Cleaning) -> Pep:
-    """Turn the header of one file into a cleaned `Pep` record."""
     head = parse_header(text)
     if re.search(r"^(Status|Type):[ \t]{2,}\S", text.split("\n\n", 1)[0], re.MULTILINE):
         cleaning.note("header: padded Status/Type values trimmed", number)

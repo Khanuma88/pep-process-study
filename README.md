@@ -1,6 +1,3 @@
-<!-- GENERATED FILE: README.md is produced from docs/readme.template.md by
-     `python3 -m pepstudy report`. Edit the template, not this file. -->
-
 # Who decides? An analysis of the Python PEP process
 
 A small, reproducible study of how Python changes: who proposes, who decides and how that has
@@ -51,12 +48,12 @@ From a fresh clone, in the repository root:
 git clone <URL of this repository>
 cd <repository directory>
 
-python3 -m pepstudy fetch     # clone python/peps into .work/peps (about 50 MB) and verify the pinned commit
-python3 -m pepstudy analyze   # print every value and table; write output/peps.csv
-python3 -m pepstudy report    # regenerate docs/report.md and README.md from their templates
-git diff --exit-code docs/report.md README.md   # no output = every number matches the committed report
-python3 -m pepstudy check     # alternative to the previous line: exits non-zero if a number is stale
-```
+python3 -m pepstudy fetch     
+python3 -m pepstudy analyze   
+python3 -m pepstudy report    
+git diff --exit-code docs/report.md README.md  
+python3 -m pepstudy check     
+
 
 Every number in `docs/report.md` and in this README is produced by `pepstudy`; the committed
 text only changes through `docs/*.template.md`. The studied repository is never checked out: files are read with
@@ -69,10 +66,10 @@ removes it all. Nothing is installed globally and the user's git configuration i
 ## Run the code-quality checks
 
 ```sh
-uv sync --frozen              # creates .venv and installs the pinned Ruff
+uv sync --frozen              
 uv run ruff format --check .
 uv run ruff check .
-```
+
 
 Both must report no problems. Rules and their rationale are in `pyproject.toml`.
 

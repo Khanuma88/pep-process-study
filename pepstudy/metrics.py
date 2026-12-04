@@ -1,5 +1,3 @@
-"""Measurements of the PEP process: outcomes, time, participation, and change over time."""
-
 import csv
 import re
 import statistics
@@ -36,27 +34,21 @@ ALWAYS_REPORTED_RULES = (
 
 @dataclass
 class Results:
-    """Everything the report needs: formatted scalar values and tables (first row = header)."""
-
     scalars: dict[str, str] = field(default_factory=dict)
     tables: dict[str, list[list[str]]] = field(default_factory=dict)
 
 
 @dataclass
 class Decision:
-    """The decision a PEP reached, and the date it reached the repository."""
-
-    kind: str  # "accepted", "rejected" or "withdrawn"
+    kind: str  
     event: StatusEvent | None
 
 
 def pct(part: int, whole: int) -> str:
-    """Format a percentage with one decimal; 'n/a' when the whole is zero."""
     return f"{100 * part / whole:.1f}%" if whole else "n/a"
 
 
 def period_of(day: date) -> str:
-    """Return the name of the process period that contains `day`."""
     name = PERIODS[0][0]
     for label, start in PERIODS:
         if day >= start:
@@ -65,13 +57,11 @@ def period_of(day: date) -> str:
 
 
 def quartiles(values: list[int]) -> tuple[float, float, float]:
-    """Return (p25, median, p75) with the inclusive method; needs at least two values."""
     p25, med, p75 = statistics.quantiles(values, n=4, method="inclusive")
     return p25, med, p75
 
 
 def gini(values: list[int]) -> float:
-    """Gini coefficient of a list of non-negative counts (0 = equal, 1 = one holds everything)."""
     xs = sorted(values)
     n, total = len(xs), sum(xs)
     weighted = sum((i + 1) * x for i, x in enumerate(xs))
@@ -79,7 +69,6 @@ def gini(values: list[int]) -> float:
 
 
 def classify(pep: Pep, hist: PepHistory | None, cleaning: Cleaning) -> Decision | None:
-    """Decide whether a PEP was accepted, rejected or withdrawn, and when (first such event)."""
     if hist is None:
         cleaning.note("no Git history found for the PEP", pep.number)
         return None
@@ -92,7 +81,6 @@ def classify(pep: Pep, hist: PepHistory | None, cleaning: Cleaning) -> Decision 
 
 
 def load() -> tuple[dict[int, Pep], dict[int, PepHistory], Cleaning]:
-    """Read and clean every PEP header at the pinned commit and reconstruct the histories."""
     cleaning = Cleaning()
     for rule in ALWAYS_REPORTED_RULES:  # show rules that fired zero times, too
         cleaning.rules[rule] = []
@@ -103,7 +91,6 @@ def load() -> tuple[dict[int, Pep], dict[int, PepHistory], Cleaning]:
 
 
 def describe(values: list[int]) -> list[str]:
-    """Format n, median, quartiles and mean of day counts for a table row."""
     if len(values) < 2:
         return [str(len(values)), "n/a", "n/a", "n/a"]
     p25, med, p75 = quartiles(values)
@@ -116,7 +103,6 @@ def describe(values: list[int]) -> list[str]:
 
 
 def analyze() -> Results:
-    """Run the whole analysis and write the per-PEP table to the output directory."""
     peps, histories, cleaning = load()
     res = Results()
     for n, pep in peps.items():
@@ -206,7 +192,6 @@ def _times(
     decisions: dict[int, Decision | None],
     cleaning: Cleaning,
 ) -> dict[int, int]:
-    """Days from the Created header to the decision; also fills the time tables."""
     days: dict[int, int] = {}
     since_first_commit: dict[int, int] = {}
     for n, dec in decisions.items():
@@ -317,7 +302,6 @@ def _periods(
         res.scalars[f"p{i}_no"] = stats[name]["no"]
         res.scalars[f"p{i}_med"] = stats[name]["med"]
 
-    # Creation cohorts: who writes proposals, and how are they run?
     rows = [
         [
             "Period (by creation date)",
@@ -499,7 +483,6 @@ def _extras(
     histories: dict[int, PepHistory],
     decisions: dict[int, Decision | None],
 ) -> None:
-    """Reversals, long-open proposals and the delay between acceptance and Final."""
     pin_date = date.fromisoformat(gitio.run("show", "-s", "--format=%cs", PINNED_COMMIT).strip())
     cutoff = pin_date.replace(year=pin_date.year - 2)
     open_peps = [p for p in peps.values() if p.status in ("Draft", "Deferred")]
@@ -535,20 +518,19 @@ def _extras(
 
 
 def _documentation(res: Results, peps: dict[int, Pep], histories: dict[int, PepHistory]) -> None:
-    """Dated changes of PEP 1 itself, header-name usage and the facts of the traced PEP."""
     rows = [["Phrase first added to PEP 1", "Date", "Commit", "Commit message"]]
     for term in PEP1_TERMS:
         out = gitio.run(
             "log", PINNED_COMMIT, "--reverse", "--no-renames", "--format=%H|%cs|%s",
             "-S", term, "--", *PEP1_PATHS,
-        )  # fmt: skip
+        )  
         sha, day, subject = out.splitlines()[0].split("|", 2)
         link = f"[{sha[:8]}](https://github.com/python/peps/commit/{sha})"
         rows.append([f"`{term}`", day, link, subject.replace("|", "/")])
     out = gitio.run(
         "log", PINNED_COMMIT, "--reverse", "--no-renames", "--format=%H|%cs|%s",
         "--fixed-strings", "--grep", "Python-Dev to Discourse", "--", *PEP1_PATHS,
-    )  # fmt: skip
+    )  
     sha, day, subject = out.splitlines()[0].split("|", 2)
     link = f"[{sha[:8]}](https://github.com/python/peps/commit/{sha})"
     rows.append(["(commit message) `Python-Dev to Discourse`", day, link, subject])

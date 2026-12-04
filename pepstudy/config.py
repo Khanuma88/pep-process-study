@@ -1,5 +1,3 @@
-"""Fixed settings of the study: the pinned snapshot, paths and process-change dates."""
-
 from datetime import date
 from pathlib import Path
 

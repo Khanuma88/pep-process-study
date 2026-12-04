@@ -1,8 +1,5 @@
-# Clone of the project under study (downloaded by `pepstudy fetch`)
 /.work/
-# Generated analysis results
 /output/
-# Python / tooling caches
 __pycache__/
 *.py[cod]
 .venv/

@@ -1,5 +1,3 @@
-"""Status history of every PEP, reconstructed from the Git log up to the pinned commit."""
-
 import re
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime
@@ -16,23 +14,18 @@ _STATUS = re.compile(r"^[+-]Status:\s*(.*?)\s*$")
 
 @dataclass
 class StatusEvent:
-    """A change of the Status header that reached the repository."""
-
     when: date
     status: str
     commit: str
-    initial: bool  # True when the PEP first appeared in the repository with this status
+    initial: bool  
 
 
 @dataclass
 class PepHistory:
-    """First appearance and status changes of one PEP."""
-
     first_seen: date
     events: list[StatusEvent] = field(default_factory=list)
 
     def first_date_of(self, statuses: frozenset[str] | set[str]) -> StatusEvent | None:
-        """Return the earliest event whose status is in `statuses`."""
         return next((e for e in self.events if e.status in statuses), None)
 
 
@@ -41,12 +34,6 @@ def _day(epoch: int) -> date:
 
 
 def collect_history() -> dict[int, PepHistory]:
-    """Walk the whole history (oldest first) and record every change of a `Status:` header line.
-
-    Files were renamed several times (pep-NNNN.txt -> .rst -> peps/pep-NNNN.rst). Renames are
-    not followed explicitly: a rename shows up as a deletion plus an addition that repeats the
-    same status, and only *changes* of the last known status are recorded.
-    """
     log = stream_log(
         "--reverse",
         "--no-renames",
