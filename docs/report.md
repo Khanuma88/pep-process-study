@@ -427,8 +427,9 @@ Track): a large, contested language change took the slow path.
 from the core team's vote ([PEP 13](https://github.com/python/peps/blob/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0013.rst), [PEP 1 §Python's BDFL](https://github.com/python/peps/blob/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0001.rst?plain=1#L95)).
 The data show the practice. In the council period 71.6% of the 204 accepted-or-rejected PEPs
 have no named delegate, so the council (or the person the header does not name) decided them directly;
-before the council the same was true of 88.4% of 285 decisions, i.e. the BDFL decided
-directly (both are inferences from a missing header, see 2.7). Delegation exists but is concentrated: 31 delegates
+before the council the same was true of 88.4% of 285 decisions, i.e. most were decided by the
+BDFL himself or needed no separate decision at all (many Informational and Process PEPs simply become Final);
+both readings are inferences from a missing header, see 2.7. Delegation exists but is concentrated: 31 delegates
 over 121 PEPs, and the top three delegates hold 45.1% of them. Authorship, by
 contrast, is spread across 369 people with 54.5% writing a single PEP: the power
 to *propose* is widely shared; the power to *decide* sits with a small, elected group.
@@ -441,8 +442,8 @@ participation: the council-era cohort has 146 first-time authors among 198. But 
 documents also describe a gate that the headline does not stress: a sponsor from the core team,
 editors who read every draft, and a council that alone accepts. 40.7% of council-era PEPs record a
 sponsor (a lower bound, 2.7). Part 3 shows both sides: anyone could comment in two long public threads, while the
-decision itself was a council vote announced in the thread afterwards (PEP 13 says council
-deliberations are public "whenever possible"; I did not examine the council's own records).
+decision itself was announced by the council in the thread (PEP 13 says council deliberations are
+public "whenever possible"; I did not examine how the council reached it).
 
 **Where are the bottlenecks?** (1) *Time of the few who can decide or merge.* The Developer's Guide itself says
 "the current core development process is bottlenecked on core team time" ([Motivations and
@@ -476,8 +477,9 @@ submission, the council's acceptance and the Final gate that requires the refere
 with tests and documentation (the closest thing to a *definition of done*, [What belongs in a successful
 PEP?](https://github.com/python/peps/blob/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0001.rst?plain=1#L498)); the *cadence* is set from outside the PEP
 process by the annual release cycle ([PEP 602](https://github.com/python/peps/blob/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0602.rst)) and by council terms of one release
-([PEP 13 §Term](https://github.com/python/peps/blob/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0013.rst?plain=1#L127)), which is why acceptance dates cluster before feature freezes
-(Part 3, stage 7).
+([PEP 13 §Term](https://github.com/python/peps/blob/11c90dd248b4d144a8ded297c40d14685087730f/peps/pep-0013.rst?plain=1#L127)), which sets deadlines that shape when
+acceptances happen (in Part 3 the council accepted PEP 750 before the beta-1 freeze); I did not measure whether
+acceptances cluster before freezes across all PEPs.
 
 ---
 
