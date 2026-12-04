@@ -20,37 +20,37 @@ src = ["."]
 
 [tool.ruff.lint]
 select = [
-    "E", "W",   # pycodestyle
-    "F",        # pyflakes
-    "I",        # isort
-    "N",        # pep8-naming
-    "D",        # pydocstyle
-    "UP",       # pyupgrade
-    "B",        # bugbear
-    "A",        # shadowing builtins
-    "C4",       # comprehensions
-    "SIM",      # simplifications
-    "PTH",      # use pathlib
-    "PL",       # pylint
-    "RUF",      # ruff-specific
-    "ARG",      # unused arguments
-    "S",        # security (bandit)
-    "DTZ",      # naive datetimes
+    "E", "W",   
+    "F",        
+    "I",        
+    "N",        
+    "D",        
+    "UP",       
+    "B",        
+    "A",        
+    "C4",       
+    "SIM",      
+    "PTH",      
+    "PL",       
+    "RUF",      
+    "ARG",      
+    "S",      
+    "DTZ",     
 ]
 ignore = [
-    "D203",  # conflicts with D211 (no blank line before class docstring)
-    "D213",  # conflicts with D212 (summary on the first docstring line)
-    "S603",  # subprocess is used on purpose; arguments are fixed lists, never a shell string
-    "S607",  # git is looked up on PATH; its version is declared in the README
-    "PLR2004",  # magic numbers: thresholds are named constants where they matter
-    "D100", "D101", "D102", "D103",  # docstrings are not required for this small internal script
+    "D203",  
+    "D213",  
+    "S603",  
+    "S607",  
+    "PLR2004",  
+    "D100", "D101", "D102", "D103",  
 ]
 
 [tool.ruff.lint.pydocstyle]
 convention = "google"
 
 [tool.ruff.lint.per-file-ignores]
-"pepstudy/__main__.py" = ["D103"]  # CLI entry points are documented by the command help text
+"pepstudy/__main__.py" = ["D103"]  
 
 [tool.ruff.format]
 quote-style = "double"
